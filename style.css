@@ -1,0 +1,191 @@
+
+:root {
+  --bg-1: #1a0610;
+  --bg-2: #07020a;
+  --text: #f3d9de;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    var(--bg-1),
+    var(--bg-2) 70%
+  );
+
+  color: var(--text);
+  font-family: Tahoma, sans-serif;
+  overflow: hidden;
+}
+
+.glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(224,32,63,.28),
+    transparent 48%
+  );
+
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+
+#rose {
+  display: block;
+  width: min(400px, 85vw);
+  max-height: 85vh;
+  height: auto;
+
+  overflow: visible;
+  cursor: pointer;
+
+  transform-origin: center;
+  transition: transform .2s ease-out;
+}
+
+#plant {
+  transform-origin: 200px 640px;
+  animation: sway 6s ease-in-out infinite;
+}
+
+.petal {
+  transform-origin: 0 0;
+  opacity: 0;
+  transform: scale(0);
+}
+
+#rose.blooming .petal {
+  animation: bloom 1.1s cubic-bezier(.2,.9,.3,1.2) both;
+  animation-delay: var(--d);
+}
+
+.leaf {
+  transform-origin: 0 0;
+  opacity: 0;
+  transform: scale(0);
+}
+
+#rose.blooming .leaf {
+  animation: grow .9s ease-out both;
+  animation-delay: var(--d);
+}
+
+@keyframes bloom {
+  from {
+    transform: scale(0) rotate(-25deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes grow {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+@keyframes breathe {
+  50% { opacity: .55; }
+}
+
+.drop {
+  opacity: 0;
+}
+
+#rose.blooming .drop {
+  animation: twinkle 3s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+@keyframes twinkle {
+  50% { opacity: .35; }
+}
+
+#petals-rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fall {
+  position: absolute;
+  top: -40px;
+
+  width: var(--s);
+  height: calc(var(--s) * 1.3);
+
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ff5a73,
+    #a0102a
+  );
+
+  border-radius: 80% 0 80% 0;
+  opacity: .85;
+
+  animation: fall var(--t) linear infinite;
+  animation-delay: var(--d);
+}
+
+@keyframes fall {
+  0% { transform: translate(0,0) rotate(0); }
+
+  50% {
+    transform: translate(var(--x),55vh)
+      rotate(180deg) rotateY(180deg);
+  }
+
+  100% {
+    transform: translate(calc(var(--x) * -1),115vh)
+      rotate(360deg);
+    opacity: .2;
+  }
+}
+
+.hint {
+  position: fixed;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  opacity: .6;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+  }
+}
